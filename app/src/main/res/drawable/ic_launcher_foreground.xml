@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Pill kamera putih bersih di dalam safe zone 66x66 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M38,42L70,42A12,12 0 0,1 82,54A12,12 0 0,1 70,66L38,66A12,12 0 0,1 26,54A12,12 0 0,1 38,42Z" />
+    <!-- Titik lensa kamera kiri -->
+    <path
+        android:fillColor="#111318"
+        android:pathData="M39,49.2A4.8,4.8 0 1,1 38.99,49.2Z" />
+    <!-- Pantulan kaca lensa halus -->
+    <path
+        android:fillColor="#334155"
+        android:pathData="M37.6,51.6A1.2,1.2 0 1,1 37.59,51.6Z" />
+    <!-- 3 bar spektrum suara minimalis -->
+    <path
+        android:fillColor="#0F766E"
+        android:pathData="M58.6,50.5A1.6,1.6 0 0,1 60.2,52.1L60.2,55.9A1.6,1.6 0 0,1 57,55.9L57,52.1A1.6,1.6 0 0,1 58.6,50.5Z" />
+    <path
+        android:fillColor="#0F766E"
+        android:pathData="M64.8,47.5A1.6,1.6 0 0,1 66.4,49.1L66.4,58.9A1.6,1.6 0 0,1 63.2,58.9L63.2,49.1A1.6,1.6 0 0,1 64.8,47.5Z" />
+    <path
+        android:fillColor="#0F766E"
+        android:pathData="M71,51.5A1.6,1.6 0 0,1 72.6,53.1L72.6,54.9A1.6,1.6 0 0,1 69.4,54.9L69.4,53.1A1.6,1.6 0 0,1 71,51.5Z" />
+</vector>
