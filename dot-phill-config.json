@@ -1,0 +1,213 @@
+{
+  "appName": "Dot-phill",
+  "applicationId": "id.zulhanpedia.dotphill",
+  "githubRepoUrl": "https://github.com/ZulhanPedia/Dot-phill",
+  "versionName": "1.0.0",
+  "minSdk": 31,
+  "targetSdk": 35,
+  "pill": {
+    "idleWidthDp": 108,
+    "idleHeightDp": 30,
+    "offsetYDp": 8,
+    "offsetXDp": 0,
+    "maxExpandedWidthPercent": 92,
+    "expandDurationSec": 5,
+    "cornerRadiusDp": 24,
+    "showAppBadge": true,
+    "showProgressBar": true,
+    "borderGlow": true,
+    "tapToExpand": true,
+    "autoCollapse": true
+  },
+  "rules": [
+    {
+      "id": "rule-whatsapp",
+      "name": "WhatsApp",
+      "packageName": "com.whatsapp",
+      "category": "chat",
+      "enabled": true,
+      "includeKeywords": [],
+      "excludeKeywords": [
+        "sedang mencadangkan",
+        "mengetik..."
+      ],
+      "allowOngoing": false,
+      "debounceSeconds": 2,
+      "respectQuietHours": true,
+      "destinationId": "dest-telegram",
+      "notes": "Meneruskan pesan pribadi & grup penting, abaikan status backup.",
+      "allowReply": true,
+      "allowMarkRead": true,
+      "allowMute": true
+    },
+    {
+      "id": "rule-telegram",
+      "name": "Telegram",
+      "packageName": "org.telegram.messenger",
+      "category": "chat",
+      "enabled": true,
+      "includeKeywords": [],
+      "excludeKeywords": [],
+      "allowOngoing": false,
+      "debounceSeconds": 2,
+      "respectQuietHours": true,
+      "destinationId": "dest-webhook",
+      "allowReply": true,
+      "allowMarkRead": true,
+      "allowMute": true
+    },
+    {
+      "id": "rule-spotify",
+      "name": "Spotify",
+      "packageName": "com.spotify.music",
+      "category": "media",
+      "enabled": true,
+      "includeKeywords": [],
+      "excludeKeywords": [],
+      "allowOngoing": true,
+      "debounceSeconds": 5,
+      "respectQuietHours": true,
+      "destinationId": "dest-webhook",
+      "notes": "Mengizinkan notifikasi ongoing pemutar suara dengan jeda 5 detik.",
+      "allowReply": false,
+      "allowMarkRead": false,
+      "allowMute": true
+    },
+    {
+      "id": "rule-ytmusic",
+      "name": "YouTube Music",
+      "packageName": "com.google.android.apps.youtube.music",
+      "category": "media",
+      "enabled": false,
+      "includeKeywords": [],
+      "excludeKeywords": [],
+      "allowOngoing": true,
+      "debounceSeconds": 5,
+      "respectQuietHours": true,
+      "destinationId": "dest-local",
+      "allowReply": false,
+      "allowMarkRead": false,
+      "allowMute": true
+    },
+    {
+      "id": "rule-clock",
+      "name": "Jam & Alarm",
+      "packageName": "com.google.android.deskclock",
+      "category": "alarm",
+      "enabled": true,
+      "includeKeywords": [],
+      "excludeKeywords": [],
+      "allowOngoing": true,
+      "debounceSeconds": 0,
+      "respectQuietHours": false,
+      "destinationId": "dest-telegram",
+      "notes": "Tetap diteruskan meski jam tenang (Do Not Disturb) aktif.",
+      "allowReply": false,
+      "allowMarkRead": true,
+      "allowMute": true
+    },
+    {
+      "id": "rule-maps",
+      "name": "Google Maps",
+      "packageName": "com.google.android.apps.maps",
+      "category": "maps",
+      "enabled": true,
+      "includeKeywords": [],
+      "excludeKeywords": [
+        "unduh peta offline"
+      ],
+      "allowOngoing": true,
+      "debounceSeconds": 8,
+      "respectQuietHours": false,
+      "destinationId": "dest-webhook",
+      "notes": "Menangkap arahan belokan & estimasi tiba dengan debounce 8 detik.",
+      "allowReply": false,
+      "allowMarkRead": false,
+      "allowMute": true
+    },
+    {
+      "id": "rule-waze",
+      "name": "Waze",
+      "packageName": "com.waze",
+      "category": "maps",
+      "enabled": false,
+      "includeKeywords": [],
+      "excludeKeywords": [],
+      "allowOngoing": true,
+      "debounceSeconds": 8,
+      "respectQuietHours": false,
+      "destinationId": "dest-webhook",
+      "allowReply": false,
+      "allowMarkRead": false,
+      "allowMute": true
+    },
+    {
+      "id": "rule-gmail",
+      "name": "Gmail",
+      "packageName": "com.google.android.gm",
+      "category": "email",
+      "enabled": true,
+      "includeKeywords": [
+        "invoice",
+        "urgent",
+        "tagihan",
+        "otp",
+        "penting"
+      ],
+      "excludeKeywords": [
+        "promo",
+        "diskon"
+      ],
+      "allowOngoing": false,
+      "debounceSeconds": 3,
+      "respectQuietHours": true,
+      "destinationId": "dest-telegram",
+      "notes": "Hanya teruskan email yang mengandung kata kunci prioritas.",
+      "allowReply": true,
+      "allowMarkRead": true,
+      "allowMute": true
+    }
+  ],
+  "destinations": [
+    {
+      "id": "dest-webhook",
+      "name": "Webhook Utama",
+      "type": "webhook",
+      "enabled": true,
+      "endpointUrl": "https://contoh-server-anda.id/api/notifikasi",
+      "authHeader": "Bearer ganti-dengan-token-rahasia",
+      "telegramChatId": "",
+      "template": "[{category}] {app}\n{title}\n{text}\nWaktu: {time}"
+    },
+    {
+      "id": "dest-telegram",
+      "name": "Bot Telegram Pribadi",
+      "type": "telegram",
+      "enabled": true,
+      "endpointUrl": "https://api.telegram.org/bot<TOKEN_BOT>/sendMessage",
+      "authHeader": "",
+      "telegramChatId": "-1001234567890",
+      "template": "*{app}* ({category})\n{title}\n{text}"
+    },
+    {
+      "id": "dest-lan",
+      "name": "Komputer Rumah (LAN)",
+      "type": "local_lan",
+      "enabled": false,
+      "endpointUrl": "http://192.168.1.100:8080/notify",
+      "authHeader": "",
+      "telegramChatId": "",
+      "template": "{app} — {title}: {text}"
+    },
+    {
+      "id": "dest-local",
+      "name": "Arsip Lokal Perangkat",
+      "type": "local_only",
+      "enabled": true,
+      "endpointUrl": "local://room/notifications",
+      "authHeader": "",
+      "telegramChatId": "",
+      "template": "[{category}] {app}\n{title}\n{text}\nWaktu: {time}"
+    }
+  ]
+}
